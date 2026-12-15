@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5954f75fae6510a8234378923d4e5d575632ee69c0c5d38ef1e10732acdb7ea7",
-      "source": {
-        "revision": "7684cfccc7dd6ff7cc24ff7e7d99a271175113f8",
-        "path": "README.md",
-        "sha256": "65756f7aa2e2d61e5ddf3565d935bf208144ca3120334468c29ed3eda92805e0",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Section 4, arXiv v9 p. 16, Conjecture 4.6 (29 September 2014).",
-        "prior_credit": "Sun’s Remark 4.6 gives the example with inputs ten and fourteen and cites OEIS A248007 for related data."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that there exists a positive integer $n$ such that $m+n$ divides $\\varphi(m)\\varphi(n)$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于两数之和整除欧拉函数值乘积的猜想 4.6",
           "value": "形式化明确了猜想的全称存在断言。第二个整数的选择同时改变除数和乘积中的一个因子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=6 在全称蕴涵的前提之外，m=7 是首个要求给出见证的输入。n=0 由正性合取排除，n=1 仍是候选值。允许的输入给出 m+n≥8。原文对 n 仅设正性下界。",
+        "correspondence": {
+          "conclusion": "对每个满足 m>6 的整数 m，存在一个可随 m 选取的正整数 n，使 m+n 整除 φ(m)φ(n)。",
+          "correspondence": "冻结 README 第 13 行给出任意 m 的严格下界及 φ 的含义，第 5 行给出正整数见证及整除条件。Target 第 4 行给出全称量词和前提，第 5 行在同一个存在量词内合取见证的正性与整除条件。实际保存的中英文题面、假设和题源逐项表达了这同一个断言。",
+          "definitions": "对正整数 k，欧拉函数 φ(k) 是模 k 的既约剩余类数，等于 0≤a<k 中满足 gcd(a,k)=1 的自然数 a 的个数。除数是普通和 m+n，被除数是分别求值后的乘积 φ(m)φ(n)。对正的 m+n，模 m+n 同余于零表示该乘积是 m+n 的整数倍。",
+          "hypotheses": "原句先要求整数 m>6。存在量词内部要求 n 为正整数。冻结 README 把 m 的取值范围放在假设段，把 n 的正性放在题面。两处合读得到原文的取值范围。",
+          "reviewer": "site-review-TUmf-d58J0q1DK1LYgweMgOVOV3oqaErgOKAD2D_Mks",
+          "scope": "Conjecture 4.6 的题面为一整句，独立子问数为零。Remark 4.6 给出 m=10、n=14 的算例并引用 OEIS A248007 的相关数据。原文紧接着以 Conjecture 4.7 开始下一题。https://arxiv.org/pdf/1309.1679v9#page=16",
+          "source_statement": "孙智伟《Some new problems in additive combinatorics》第 4 节，arXiv:1309.1679v9 第 16 页，Conjecture 4.6，提出日期为 2014 年 9 月 29 日。原句为“For any integer $m>6$, there is a positive integer $n$ with $\\varphi(m)\\varphi(n)\\equiv0\\pmod{m+n}$.” https://arxiv.org/pdf/1309.1679v9#page=16"
+        },
+        "dependencies": "Target 导入 Mathlib。声明使用自然数严格序、加法、乘法、整除和 Nat.totient。原文与目标间的等价由正整数与相应自然数的一一对应和整除的定义给出。",
+        "domains": "纸面的 m 取全部至少为 7 的整数，n 取全部至少为 1 的整数。Lean 的自然数类型与严格不等式给出与纸面一一对应的输入，和、欧拉函数值及乘积均在 ℕ 中计算。",
+        "evidence": {
+          "audit_sha256": "02accabb0c4353e92d85c155d6875bb6926035090ac4180fac621a3c3ff54ed9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b5676405156731db0727ac1a0b926f50fba7d33698f5d6872a2f2e8800040ac"
+        },
+        "nonvacuity": "最低允许的 m=7 有见证 n=5，因为 φ(7)φ(5)=6·4=24=2(7+5)。原注的 m=10 有见证 n=14，因为 φ(10)φ(14)=4·6=24=10+14。",
+        "preparer": "site-publication-7684cfccc7dd6ff7cc24ff7e7d99a271175113f8",
+        "reviewer": "site-review-TUmf-d58J0q1DK1LYgweMgOVOV3oqaErgOKAD2D_Mks",
+        "source_sha256": "65756f7aa2e2d61e5ddf3565d935bf208144ca3120334468c29ed3eda92805e0",
+        "target_digest": "5954f75fae6510a8234378923d4e5d575632ee69c0c5d38ef1e10732acdb7ea7"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 4, arXiv v9 p. 16, Conjecture 4.6 (29 September 2014).",
+        "path": "README.md",
+        "prior_credit": "Sun’s Remark 4.6 gives the example with inputs ten and fourteen and cites OEIS A248007 for related data.",
+        "revision": "7684cfccc7dd6ff7cc24ff7e7d99a271175113f8",
+        "sha256": "65756f7aa2e2d61e5ddf3565d935bf208144ca3120334468c29ed3eda92805e0"
+      },
+      "state": "ready",
+      "target_digest": "5954f75fae6510a8234378923d4e5d575632ee69c0c5d38ef1e10732acdb7ea7"
     }
   }
 }
