@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=6 时前提 6<m 为假，m=7 时为真。纸面的负整数及自然数 0 至 6 均处于猜想施加义务的范围外。",
+      "clause": "parameter-range",
+      "conclusion": "每个 m≥7 都必须分别达到右侧存在性结论。否证闭合断言需要一个 m≥7，其全部正整数候选 n 都失败。",
+      "definitions": "原句的整数集合 {m∈ℤ | m>6} 与 Lean 中 {m∈ℕ | 6<m} 通过自然数到整数的嵌入一一对应，因为每个大于 6 的整数均为正。",
+      "dependencies": "使用自然数严格序、整数与自然数之间保持严格序的嵌入，以及蕴涵来限定全称量词的有效范围。",
+      "hypotheses": "冻结 README 第 13 行和中文假设都给 m 严格下界 6。对 m 的全称范围无上界，并涵盖奇数与偶数。",
+      "nonvacuity": "m=7 位于有效范围，且取 n=5 可得 7+5=12 和 φ(7)φ(5)=24，满足本例的要求。",
+      "quantifiers": "Target 先对所有 m:ℕ 量化。对每个满足 6<m 的 m，蕴涵后件要求存在见证，和原句的 For any integer m > 6 同序。",
+      "scope_and_credit": "README 第 13 行与 Target 第 4 行表达孙智伟在猜想 4.6 首句给定的范围。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许的候选范围同时包括 1、m 和大于 m 的数。以 m=7 为例，n=5 满足条件，而 n=1 给出 8∤6。",
+      "clause": "witness-existence",
+      "conclusion": "对每个允许的 m，至少有一个 n 同时满足正性和整除。冻结命题只需存在量词，见证数目和取法留由数学解答确定。",
+      "definitions": "对固定 m，见证是满足 0<n 且 m+n 整除 φ(m)φ(n) 的一个自然数。三个出现的 n 均指这同一个数。",
+      "dependencies": "使用 Lean 的存在量词及命题合取，把同一个自然数的正性和整除性放在同一量词下。",
+      "hypotheses": "原题对 n 的数值范围要求为正整数。n 与 m 的大小关系以及 n 的奇偶均未被指定。",
+      "nonvacuity": "边界输入 m=7 可取小于 m 的 5，原注的 m=10 可取大于 m 的 14。两对输入分别给出倍数 2 和 1。",
+      "quantifiers": "在任取 m 并取得 6<m 这一前提后，Lean 才量化一个 n。存在量词同时约束正性、除数和乘积中的 n，允许见证随 m 改变。",
+      "scope_and_credit": "README 第 5 行的存在性短语与 Target 第 5 行对应。依赖任意 m 选取见证的量词次序来自猜想 4.6，(10,14) 来自 Sun 的备注。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 由 0<n 排除。n=1 通过正性条件，并有 φ(1)=1。对 m≥7，1≤φ(m)≤m−1，所以 n=1 时的被除数严格介于 0 与除数 m+1 之间，无法整除。",
+      "clause": "witness-positivity",
+      "conclusion": "Lean 所接受的任何见证都能读成纸面的正整数。纸面任一正整数见证也满足 Lean 的正性合取。",
+      "definitions": "n:ℕ 允许 0 作为类型的元素，显式条件 0<n 将见证范围准确限定为与 ℤ 中的正整数对应的自然数。",
+      "dependencies": "使用自然数严格序及合取。边界计算使用 1 与任何正整数互素，以及 m≥7 时 0 与 m 的最大公约数为 m。",
+      "hypotheses": "纸面 n 为正整数的要求写在存在短语内。冻结题面的英文 positive integer 和中文正整数都表达同一条件。",
+      "nonvacuity": "正整数范围含 1 和 5。m=7、n=5 进一步满足 12∣24，给出同时通过两项合取的例子。",
+      "quantifiers": "每个由内层存在量词取得的 n 都必须满足 0<n，且后续整除式使用受此限制的同一个 n。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行的首项合取逐字对应。正整数要求来自猜想 4.6。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 k=1，区间 0≤a<1 仅含 0，gcd(0,1)=1，所以 Lean 的计数与纸面的 φ(1)=1 相符。k=0 不进入允许输入的两次求值。",
+      "clause": "totient",
+      "conclusion": "Nat.totient m 和 Nat.totient n 分别给出纸面的 φ(m) 和 φ(n)，乘号将这两次求值得到的自然数相乘。",
+      "definitions": "正整数 k 的 Nat.totient k 计数 0≤a<k 且 gcd(a,k)=1 的 a，对应欧拉函数 φ(k) 的既约剩余类计数。若用 1≤a≤k 的代表元计数，只须把 0 换成模 k 同余的 k，且 gcd(0,k)=gcd(k,k)。",
+      "dependencies": "使用 Mathlib 的 Nat.totient 和其正整数上的既约剩余类计数含义。互素由自然数的最大公约数为 1 表达。",
+      "hypotheses": "原文在定理 1.4 明确写出 ϕ 是 Euler’s totient function。README 第 13 行和登记的中文假设均指明这一函数。m≥7、n≥1 确保两次求值都在正整数上。",
+      "nonvacuity": "模 10 的既约代表元为 1、3、7、9，模 14 的既约代表元为 1、3、5、9、11、13，因此两次求值为 4 和 6，与备注的算例相同。",
+      "quantifiers": "对每个允许的 m 和为它选择的 n，各自应用同一个欧拉函数。φ 是固定函数符号。",
+      "scope_and_credit": "README 第 13 行定义 φ，Target 第 5 行调用 Nat.totient。函数名称见 Sun 论文第 3 页，算例的两个函数值见第 16 页。https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许的参数可形成的最小和为 7+1=8。n=1 作为候选参与求和，零模数在全部允许参数的范围外。",
+      "clause": "sum-divisor",
+      "conclusion": "整除式的除数随见证 n 一起变化，等于两输入之和。m=10、n=14 时该除数为 24。",
+      "definitions": "m+n 是自然数普通加法。把这个自然数和嵌入整数后，恰得纸面模 m+n 中的整数和。",
+      "dependencies": "使用自然数加法、自然数到整数的加法保持性，以及整除记号左侧为除数的约定。",
+      "hypotheses": "在 m≥7 且 n≥1 时有 m+n≥8，因此模数严格为正。整除的方向由原文的模数位置和 README 的 divides 给定。",
+      "nonvacuity": "m=7、n=5 给出除数 12，而乘积 24 是其两倍，展示了包含非单位倍数的允许实例。",
+      "quantifiers": "每组选定的 m 和 n 都以该组输入之和 m+n 为模数，Lean 将同一个和置于整除符号左侧。",
+      "scope_and_credit": "README 第 5 行的 $m+n$ divides 对应 Target 第 5 行的 (m + n) ∣，保留 Sun 原句的模数。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原注的 P=s 给出 q=1。m=7、n=5 时 P=24、s=12 给出 q=2。m=7、n=1 时 P=6、s=8 不存在自然数 q 使 6=8q。",
+      "clause": "product-divisibility",
+      "conclusion": "若纸面的同余成立，则 q=P/s 为正整数并可作为自然数整除的倍数见证。若 Lean 的整除成立，把倍数等式嵌入整数便推出原同余。乘法的两个因子分别来自 m 和 n。",
+      "definitions": "设 P=φ(m)φ(n)、s=m+n。纸面的 P≡0 (mod s) 等价于整数中存在 q 使 P=sq。Lean 的 s∣P 等价于自然数中存在 q 使同一个倍数等式成立。",
+      "dependencies": "使用 Mathlib 的自然数整除关系及普通加乘。整除互译使用嵌入保持加乘，并用 s>0 和 P>0 保证整数倍数因子可以表示为自然数。",
+      "hypotheses": "两输入均为正，因而 s>0。每个正整数模数至少有一个既约剩余类，故两个欧拉函数值均为正，P>0。",
+      "nonvacuity": "备注的 4·6=24=10+14 显示取 n=14 时余数确为零。最低允许的 m=7 也有正整数见证 n=5。",
+      "quantifiers": "对每个 m≥7，只需有一个 n≥1 使整除成立。整除内部的倍数因子只用于证明这对 m、n 的关系。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行的整除表达式对应。完整的零同余结论归于 Sun 的猜想 4.6，倍数为 1 的算例及 OEIS A248007 的相关数据线索归于同页 Remark 4.6。https://arxiv.org/pdf/1309.1679v9#page=16",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b5676405156731db0727ac1a0b926f50fba7d33698f5d6872a2f2e8800040ac",
+  "repository": "lean4human/L4H-20261215-032739-9058-SunTotientProductDivisibilityBySum",
+  "reviewer_operation": "site-review-TUmf-d58J0q1DK1LYgweMgOVOV3oqaErgOKAD2D_Mks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "从固定 paper.pdf 直接提取首页和第 3、15、16、18 页核对。首页的作者、题名、刊物、卷期、页段及 arXiv 版本日期与实际登记一致。目标出处为第 4 节 Conjectures involving Addition and Divisibility，PDF 第 16 页与印刷页码 16 一致。该页的 Conjecture 4.6 标注 2014-09-29。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录的 identity.json 一致。伴随 paper.txt 的 SHA-256 为 9d21f9eb5a67841b9d157ef5b3dcaea87b34fac9e3a4125d3eb94cefe20a3d9a，与实现回执一致。其第 680–681 行和第 683–684 行分别是单句猜想和备注，与 PDF 及 source-item.json 的定位相符。纸面邻近的 4.5 编列三项，4.7 另问 σ(mn) 的整除性，后面的 4.8 编列两项。4.6 的整句与其备注之间以及备注至下一题之间均无额外待证问句，独立子问数为零。备注给出了 4·6=24=10+14 的实例和一个数据索引。固定原文目录中带 proved 状态的档案对应第 12 页的循环排列猜想 3.9。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=15 https://arxiv.org/pdf/1309.1679v9#page=16\n\n实际 admin-current.json 与 registered-context.json 的 body 相同。永久题号为 L4H-20261215-032739-9058-SunTotientProductDivisibilityBySum，登记与发布修订号均为 1。coordinates.json 与 review-context.json 相同，review-entry.original.json 的对应坐标一致，审核坐标状态为 awaiting_review，固定来源提交为 7684cfccc7dd6ff7cc24ff7e7d99a271175113f8。冻结 README 第 1、5、9、13 行分别逐字对应登记的英文题名、题面、来源和假设。实际保存的 leanStatement 以 UTF-8 编码后与冻结 Target.lean 逐字节一致，含末尾换行，SHA-256 为 5954f75fae6510a8234378923d4e5d575632ee69c0c5d38ef1e10732acdb7ea7，与冻结坐标和实现回执一致。sun-4.6-publication-request.json/request.json 的 SHA-256 为 79bf0973b6af86b3783e539f00091c62d495553cfe880ab23b33e9aa6dd2b123，与该请求目录的记录一致。实际保存的引文、标签、登记类型、Lean 文本及中英文题面字段与该请求相符。登记还提供了数论科目的双语标签。\n\n纸面的 m>6 只涉及能唯一写成自然数的整数，且正整数 n 也有唯一的自然数表示。反向把满足 Lean 严格不等式的两个自然数嵌入整数，就得到纸面的两项范围。设 s=m+n、P=φ(m)φ(n)，则 s≥8 且 P≥1。纸面的 P≡0 (mod s) 给出整数 q 使 P=sq。因 s>0 且 P>0，q 为正，故同一等式可在自然数中见证 s∣P。反向把自然数倍数等式解释为整数等式即得该同余。嵌入保持加法、乘法和正整数上的欧拉函数值，因此对每个允许的 m，见证逐一保留。README 与中译把“任意满足 m>6 的整数”和存在性问句写在相邻的假设与题面栏。冻结目标证明或否证的是合读所得的闭合猜想，其否定为存在一个 m>6 使每个正整数 n 都无法满足该整除关系。\n\n实际保存的首条引文以 original-conjecture 指向第 4 节、第 16 页、猜想 4.6，proposers 为 Zhi-Wei Sun，year 为 2014，sourceYear 为 2020。刊载年份 2019 和所引 arXiv 版本日期 2020 年 3 月 2 日在中英文书目中各自清楚。第二条引文在两种语言中定位同页 Remark 4.6，第三条定位 OEIS A248007 并指回该注及第 18 页的参考文献第 10 条，其中把所列数列归给 Z.-W. Sun。两条补充引文保留数据和算例的归功，priorCredit 将算例归于 Sun。4.6 的题面及备注给出猜想与单个算例，支持实际保存的 open-question 登记和 conjecture 形式标签。主题为欧拉函数及整除，对应 number-theory 科目和主题标签。原题载于研究论文，对应 research-paper 来源标签。审核以固定论文、冻结文件和已保存登记的静态对照为范围。https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=16 https://arxiv.org/pdf/1309.1679v9#page=18",
+  "source_digest": "65756f7aa2e2d61e5ddf3565d935bf208144ca3120334468c29ed3eda92805e0",
+  "target_id": "proposition"
+}
